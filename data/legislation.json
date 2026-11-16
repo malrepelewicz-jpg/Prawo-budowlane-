@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-09T08:58:17.474331+00:00",
-  "notice": "Dwie potwierdzone zmiany prawne, w tym zbliżający się termin wejścia w życie. Inne wyniki wymagają weryfikacji.",
+  "updated_at": "2026-11-16T07:49:49.009021+00:00",
+  "notice": "Indeks potencjalnych zmian legislacyjnych, nie rejestr zweryfikowanych aktów. Status i daty wymagają sprawdzenia w RCL, Sejmie lub ELI/Dz.U.",
   "items": [
     {
       "id": "confirmed-ckob-2032",
@@ -13,20 +13,79 @@
       "official_document_url": "https://eli.gov.pl/eli/DU/2025/1847/ogl",
       "discovery_url": "https://e-budownictwo.gunb.gov.pl/pytania-i-odpowiedzi/",
       "verification": "Potwierdzone: Dz.U. 2025 poz. 1847 oraz wyjaśnienia GUNB",
-      "action": "Sprawdź, które papierowe książki można prowadzić do 31.12.2031; odróżnij nowe obiekty."
+      "action": "Weryfikuj, które istniejące książki papierowe można prowadzić do 31.12.2031; odróżnij nowe obiekty i wyjątki ustawowe."
     },
     {
-      "id": "confirmed-developer-prices-2026",
-      "title": "Nowelizacja ustawy deweloperskiej — elektroniczne przekazywanie danych o cenach (art. 19b)",
+      "id": "2336948ab80a39f8c0204586",
+      "title": "Deweloper CD Projekt Red wyjaśnił wpływ słabego sprzętu na optymalizację. - GameGPU",
       "area": "Prawo deweloperskie",
-      "published": "2026-08-10",
-      "stage": "Ustawa ogłoszona; wejście w życie 11.11.2026",
-      "effective_date": "2026-11-11",
-      "deadline": "2026-11-11",
-      "official_document_url": "https://eli.gov.pl/eli/DU/2026/1077/ogl",
-      "discovery_url": "https://ppiop.rcl.gov.pl/index.php?id_akt_prawny=306629&r=skorowidz%2Faktprawnydetail",
-      "verification": "Potwierdzone: Dz.U. 2026 poz. 1077",
-      "action": "Zweryfikuj obowiązki przekazywania danych cenowych, strukturę danych i procedury."
+      "published": "2026-11-13",
+      "discovery_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQW9kdVl6OEdtODlDYlVvXzhfRzFDSWliQUJoZHljamdZeXZFd1VJQ0syWlQ2Ymp3VVF6Rmg0Y1RBbFVBZ0lKWXcxaEttNmU0SnZxbmwxOEdiX3hmd3hEZ3EzaTZqdDJZTVpwaGxTaDNyR2JTdkc1UGk3eTBuOFhJRUhhWTRCVkJQQ0hLV2tjSV8yVXV0SVZPOUtiWnFUZVljU2ZfRkdFY1Y4aEx1MzVqRQ?oc=5",
+      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
+      "effective_date": null,
+      "official_document_url": null,
+      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
+      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
+    },
+    {
+      "id": "3e2624c87698fb236669de83",
+      "title": "Dwie działki, ponad 100 mieszkań. Deweloper szykuje kolejne projekty w Warszawie - PropertyNews.pl",
+      "area": "Prawo deweloperskie",
+      "published": "2026-11-12",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNUkzbzBucWJHbDNYc2dCdG54dDdsM1lxVl8tVTFDaVRLR2RIa0kxY29jT3owSWhndklFbmJyTjV4YmRjNlRrY0JVVHRCaEljN1pQZTVlc2xFVnRGMmtUTEN6QWdOWUI1UE9xTElubTJteDltVTRpTDdDbnVWZkVlalpmVlhIR2tuV2lvcnZVX1MtZkZtN0IzVmFwU0I2TG9MUm1oLV9yMUZDTWNUc1RiTVRCNFNFZGJyRnVRWXZHZXlBWGdNUWFQaQ?oc=5",
+      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
+      "effective_date": null,
+      "official_document_url": null,
+      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
+      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
+    },
+    {
+      "id": "94e9c93a065c6cbc356e37a3",
+      "title": "Deweloperzy mają raportować ceny mieszkań według jednego wzoru. Rozporządzenia wydano w ostatniej chwili - Gazeta Prawna",
+      "area": "Prawo deweloperskie",
+      "published": "2026-11-10",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNc0FlM0dPVlVOYzVLYURGeG1HZWFpM1loQU9iQkNYODBUU2dHRUJtWkEydlVuMlRjem9PRGZvZFUwY05QbGVRRzRLUXI1MHpkY0xrMkcwZmdoVWhZUWtpM1htaWVZanVYOTBoSTBQRk9vSU1iVXlQN0hua2stTnZ1OHlxWUI0YXFnTVRiVGlHTko0NDFkZ1doXzZ3S291eVFOOEcxVHRRX3ZQZWtiU1JXcjI5TU1uUjFXczNLSWFNaEFGTnNVM0F4R2RvMWZyUVEyaUtEWVE4UGgzZFNEQXpocWRKN3FOb2VzR0RLdQ?oc=5",
+      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
+      "effective_date": null,
+      "official_document_url": null,
+      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
+      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
+    },
+    {
+      "id": "de438c519a3c029d319023ca",
+      "title": "Twórcy Wiedźmina 4 rosną w siłę. Do CD Projekt Red dołączył czwarty już deweloper Kingdom Come: Deliverance 2 - GRYOnline.pl",
+      "area": "Prawo deweloperskie",
+      "published": "2026-11-02",
+      "discovery_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVnZjVTZFbG1xd1h3X2VxeFhlQS1ZZ1NwZWF4RHROVGlQYW5MRm5jODNIT0RRcXlBcWgtdW4zdnFESVRrdkVNa0hBRWZ4R1pLWTk4RkNNYWd1ZlhvTWJ4YVpvSzM4N2xvWnN6ZzdvQ2pqM1dJNUNOc1dzbE9WLUladjRMTThGXzlXNlZLc3Q1ZVpKYUFIcWVEcTR1WjA5cTg5R3Q4NW9idkEzTUxt?oc=5",
+      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
+      "effective_date": null,
+      "official_document_url": null,
+      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
+      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
+    },
+    {
+      "id": "e65a94dc8fa078464783125e",
+      "title": "Nowe osiedle przy Postępu 2 na Służewcu. Deweloper dostał zgodę na projekt z 12-kondygnacyjną dominantą - Urbanity",
+      "area": "Prawo deweloperskie",
+      "published": "2026-10-26",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPN054bkZZTTUxVHlteGpyWVpoVldBSlprY1A2djBKdjRYR01LeFlLQlEzQjc4SDRPb25EeFFxclJwYWpDMERPdXlCZnFUNUJyVWxWSkdOMXliV0MzQUNHQU9NdEdLV2Z5M3I1THUyQURoaktLdkxGMTEzQTRwV3FPUWs0bGRTODU3QU0zel9DaHJDQWRETWFhOTBvYUlQT0dlRXR3ZWhSYVFGS3Utb1FrVUw2bE5ZNGNoZVBMTDZMYnRCei1hdHUxdmZuRUxpX2tMQm41TTNzYjd2cVNnd3IxMFNwRjJ3MXBWamc?oc=5",
+      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
+      "effective_date": null,
+      "official_document_url": null,
+      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
+      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
+    },
+    {
+      "id": "e84c1aadc14746807d4f9b7d",
+      "title": "Nadzór budowlany skontrolował Konwart. Czy będą jakieś zmiany? - LM.pl",
+      "area": "Prawo budowlane",
+      "published": "2026-10-21",
+      "discovery_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPalpWblhlSHBTUzJxUFpadVdNT0ZBVHl6N1FGQVpkM1N5ZzFzdGdGV2tXUW5XSWRLcllsTGpYQXVJTWtYZjlIbEcxWnEyeVdlZXJUSERTMHM5d0VuOUlPazl5ZW1paDhvSHBKUVRvSlBwSDNRa2JQQmNscXR0Mk5SRnVZNzdVVTF5SmhXbm1XWEw0bzdG?oc=5",
+      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
+      "effective_date": null,
+      "official_document_url": null,
+      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
+      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
     }
   ]
 }
