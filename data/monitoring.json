@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-11-16T07:49:46.145225+00:00",
+  "updated_at": "2026-11-30T07:02:27.192975+00:00",
   "notice": "Automatyczna selekcja i próba odczytu źródła. Nie jest opinią prawną; materiały wymagają weryfikacji.",
   "items": [
+    {
+      "id": "4574f8486611642600fd1c34",
+      "title": "Kontrolerzy nadzoru budowlanego spławieni cztery razy z jednej budowy. Po co taki urząd? - Warszawa.Wyborcza.pl",
+      "area": "Prawo budowlane",
+      "type": "Materiał do weryfikacji",
+      "date": "2026-11-24",
+      "effective": "",
+      "priority": "Nieoceniona",
+      "status": "Do weryfikacji",
+      "source": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOR2ljZEZTQm4ybnVKWlVoaFR1WVZyc29GUm1SWnpWdDRZRXduRWtjM0p6ZnQtcW5Pbl9iT1l0TU9nM21rRWc1QnFyMlJvNU5vZkI1Y1Y0RV9jc01OaG8yMXZzYXVhX2tpR2RhSFlEVDFKaGlONzJSZGl3OE5QRTlpWHN6OEdmLXpJX041dFFHOGVPYkMzRUVRNTdoZ0dGYW5OS1lXazlMV0dnZy1MejgzOFhvajd3NXppMnEwN0JR?oc=5",
+      "selection": "Pozostałe",
+      "impact": "",
+      "action": "Odszukaj i sprawdź oryginalny dokument na stronie organu.",
+      "discovery": "Google News RSS",
+      "verification": "Brak weryfikacji źródła pierwotnego",
+      "source_excerpt": "",
+      "recommendation": "Odszukaj i sprawdź oryginalny dokument na stronie organu."
+    },
     {
       "id": "6515f4f3bdb69e9f9c2c5f6f",
       "title": "Kontrola dachu i instalacji grzewczej. Nadzór budowlany przypomina o obowiązkach - Jarocinska.pl",

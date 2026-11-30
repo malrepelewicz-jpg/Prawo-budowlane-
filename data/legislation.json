@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-16T07:49:49.009021+00:00",
+  "updated_at": "2026-11-30T07:02:29.849365+00:00",
   "notice": "Indeks potencjalnych zmian legislacyjnych, nie rejestr zweryfikowanych aktów. Status i daty wymagają sprawdzenia w RCL, Sejmie lub ELI/Dz.U.",
   "items": [
     {
@@ -14,6 +14,54 @@
       "discovery_url": "https://e-budownictwo.gunb.gov.pl/pytania-i-odpowiedzi/",
       "verification": "Potwierdzone: Dz.U. 2025 poz. 1847 oraz wyjaśnienia GUNB",
       "action": "Weryfikuj, które istniejące książki papierowe można prowadzić do 31.12.2031; odróżnij nowe obiekty i wyjątki ustawowe."
+    },
+    {
+      "id": "bab2d29af011a1f26bdd6769",
+      "title": "Nowe warunki techniczne dla budynków. MFiG podpisał rozporządzenie - | Serwis Samorządowy PAP",
+      "area": "Prawo budowlane",
+      "published": "2026-11-25",
+      "discovery_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSmVEYmo2c3lTMHFGSjYtd1VNbV83MXR6RnI3MXhjU3FjMEZsNEQzLUc1eEQ2TU1XY3FjUnJtdVlZWld1RURDakJJSGVJNmw0V3hzT1FjUXJtUEMtZm5QT0hwdWl2S0Eta2FBT3NpZzM0RGNXS0xyZDZvOUV0Q2RNanB4R1NpZDVOX2czVVZnRDBYaW1scGxnNUNtZ09HM0VWSWNLaTY1MFlhWjFtMmNoUQ?oc=5",
+      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
+      "effective_date": null,
+      "official_document_url": null,
+      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
+      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
+    },
+    {
+      "id": "0253d8c6d8035c243d4ceffe",
+      "title": "Nowe warunki techniczne dla budynków – zmiany 2026 - Magazyn MANAGER+",
+      "area": "Prawo budowlane",
+      "published": "2026-11-25",
+      "discovery_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFAxMlE2bmhiLTNHbGZleHFmQkZQeXJGRXl2bmFuLWxqM21wajFtczhLejBZV05WU24yOGdBMzN0SFM3RzdRR2dVaElxRW1qSk5JeFNhRi1KZEN6ZVZRbGtfSndhc0NlMEk0V0dnanNZQVNVUQ?oc=5",
+      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
+      "effective_date": null,
+      "official_document_url": null,
+      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
+      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
+    },
+    {
+      "id": "39d68bc33962fdeae82bddc1",
+      "title": "Nowe rozporządzenie w sprawie warunków technicznych dla budynków - CIRE.pl",
+      "area": "Prawo budowlane",
+      "published": "2026-11-24",
+      "discovery_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQanJXS1NOemRDeFBnT2dRX0JCUmhzQlg3cFJwRE9lZVllam4zRVVlRE5QWGpCV3lndnRzMmg1bGF2bE5yWDEzSy1VMkNyUUxldS1PZkQ4WXk3UElvVGZpVG9MS2FXTjNCenFVelhONzAxN3VseHNna3pDSktyM085VmNGQ0RHQUF1T2JfSmI5Mm51TGpYYkY1Z2VFR1lWcEZOaHFlU1dsa3c0SWFHalBtWU5HOHBhUW5BRk9QeWNR?oc=5",
+      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
+      "effective_date": null,
+      "official_document_url": null,
+      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
+      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
+    },
+    {
+      "id": "5fd640ecc05017da78686014",
+      "title": "Nowe warunki techniczne podpisane. Koniec legislacyjnego chaosu - Inżynier Budownictwa",
+      "area": "Prawo budowlane",
+      "published": "2026-11-20",
+      "discovery_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSVE5SjZwcE9TSlFmU0tEbnc0TFlpanNfWDZ0MlVXU1Z0c0NrdmhuRnpNWkhfa1puQVpEdnhVSWplc2FqbEcyTTNlejAxZFNwVll6LTE2bnF2cHdHb196bTNSeUxFdmhrV3pFUlduNWVqVmFHZ1pkdkVpRmhRZXN1QVd0T3k0T0VvYTM2MFRKTnNPdDBzNl9kWF9R?oc=5",
+      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
+      "effective_date": null,
+      "official_document_url": null,
+      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
+      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
     },
     {
       "id": "2336948ab80a39f8c0204586",
@@ -57,30 +105,6 @@
       "area": "Prawo deweloperskie",
       "published": "2026-11-02",
       "discovery_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVnZjVTZFbG1xd1h3X2VxeFhlQS1ZZ1NwZWF4RHROVGlQYW5MRm5jODNIT0RRcXlBcWgtdW4zdnFESVRrdkVNa0hBRWZ4R1pLWTk4RkNNYWd1ZlhvTWJ4YVpvSzM4N2xvWnN6ZzdvQ2pqM1dJNUNOc1dzbE9WLUladjRMTThGXzlXNlZLc3Q1ZVpKYUFIcWVEcTR1WjA5cTg5R3Q4NW9idkEzTUxt?oc=5",
-      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
-      "effective_date": null,
-      "official_document_url": null,
-      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
-      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
-    },
-    {
-      "id": "e65a94dc8fa078464783125e",
-      "title": "Nowe osiedle przy Postępu 2 na Służewcu. Deweloper dostał zgodę na projekt z 12-kondygnacyjną dominantą - Urbanity",
-      "area": "Prawo deweloperskie",
-      "published": "2026-10-26",
-      "discovery_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPN054bkZZTTUxVHlteGpyWVpoVldBSlprY1A2djBKdjRYR01LeFlLQlEzQjc4SDRPb25EeFFxclJwYWpDMERPdXlCZnFUNUJyVWxWSkdOMXliV0MzQUNHQU9NdEdLV2Z5M3I1THUyQURoaktLdkxGMTEzQTRwV3FPUWs0bGRTODU3QU0zel9DaHJDQWRETWFhOTBvYUlQT0dlRXR3ZWhSYVFGS3Utb1FrVUw2bE5ZNGNoZVBMTDZMYnRCei1hdHUxdmZuRUxpX2tMQm41TTNzYjd2cVNnd3IxMFNwRjJ3MXBWamc?oc=5",
-      "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
-      "effective_date": null,
-      "official_document_url": null,
-      "verification": "Wynik wyszukiwania; niezweryfikowany akt lub projekt",
-      "action": "Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."
-    },
-    {
-      "id": "e84c1aadc14746807d4f9b7d",
-      "title": "Nadzór budowlany skontrolował Konwart. Czy będą jakieś zmiany? - LM.pl",
-      "area": "Prawo budowlane",
-      "published": "2026-10-21",
-      "discovery_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPalpWblhlSHBTUzJxUFpadVdNT0ZBVHl6N1FGQVpkM1N5ZzFzdGdGV2tXUW5XSWRLcllsTGpYQXVJTWtYZjlIbEcxWnEyeVdlZXJUSERTMHM5d0VuOUlPazl5ZW1paDhvSHBKUVRvSlBwSDNRa2JQQmNscXR0Mk5SRnVZNzdVVTF5SmhXbm1XWEw0bzdG?oc=5",
       "stage": "Nieustalony — wymaga sprawdzenia dokumentu",
       "effective_date": null,
       "official_document_url": null,
