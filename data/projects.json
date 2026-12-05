@@ -1,0 +1,44 @@
+{
+  "updated_at": "2026-12-05T17:00:00+00:00",
+  "sources": {
+    "kprm": {
+      "status": "ok",
+      "count": 2
+    }
+  },
+  "notice": "Dwa wpisy z wykazu RM zweryfikowane ręcznie; automatyczny monitoring oczekuje na pierwsze uruchomienie.",
+  "items": [
+    {
+      "id": "kprm/UD312",
+      "source": "Gov.pl / RCL",
+      "title": "Projekt ustawy o zmianie ustawy o własności lokali oraz niektórych innych ustaw",
+      "area": "Wspólnoty mieszkaniowe",
+      "number": "UD312",
+      "rcl_number": "UD312",
+      "authority": "MFiG",
+      "stage": "Wpis w wykazie prac RM; dalszy etap do weryfikacji",
+      "changed_at": "2026-11-19",
+      "planned_adoption": "IV kwartał 2026 r.",
+      "official_url": "https://www.gov.pl/web/premier/projekt-ustawy-o-zmianie-ustawy-o-wlasnosci-lokali-oraz-ustawy--prawo-budowlane",
+      "action": "Monitoruj projektowane zasady funkcjonowania wspólnot, zakres nieruchomości wspólnej i procedury zebrań.",
+      "last_seen_at": "2026-12-05T17:00:00+00:00",
+      "seen_this_run": true
+    },
+    {
+      "id": "kprm/UD510",
+      "source": "Gov.pl / RCL",
+      "title": "Projekt ustawy zmieniającej ustawę o planowaniu i zagospodarowaniu przestrzennym oraz ustawę o zmianie ustawy o planowaniu i zagospodarowaniu przestrzennym oraz niektórych innych ustaw",
+      "area": "Planowanie przestrzenne",
+      "number": "UD510",
+      "rcl_number": "UD510",
+      "authority": "MFiG",
+      "stage": "Wykaz RM oznacza jako zrealizowany; dalszy status wymaga sprawdzenia",
+      "changed_at": "2026-11-24",
+      "planned_adoption": "I kwartał 2027 r.",
+      "official_url": "https://www.gov.pl/web/premier/projekt-ustawy-zmieniajacej-ustawe-o-planowaniu-i-zagospodarowaniu-przestrzennym-oraz-ustawe-o-zmianie-ustawy-o-planowaniu-i-zagospodarowaniu-przestrzennym-oraz-niektorych-innych-ustaw",
+      "action": "Sprawdź proponowane rozwiązania przejściowe dotyczące warunków zabudowy oraz planów ogólnych.",
+      "last_seen_at": "2026-12-05T17:00:00+00:00",
+      "seen_this_run": true
+    }
+  ]
+}
