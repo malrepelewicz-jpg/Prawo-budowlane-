@@ -1,73 +1,148 @@
 #!/usr/bin/env python3
-"""Discover legislative publications; never infer legal force from search snippets."""
-import hashlib,json,urllib.parse,urllib.request,xml.etree.ElementTree as ET
-from datetime import datetime,timedelta,timezone
-from email.utils import parsedate_to_datetime
+"""Build a persistent register of published acts from the official ELI API."""
+import json
+import re
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-OUT=Path("data/legislation.json")
-SEARCHES={
- "Prawo budowlane": ['"prawo budowlane" (ustawa OR projekt OR nowelizacja OR rozporządzenie)','"warunki techniczne" (projekt OR rozporządzenie OR zmiany)','"nadzór budowlany" (ustawa OR projekt OR zmiany)'],
- "Nieruchomości": ['"gospodarka nieruchomościami" (ustawa OR projekt OR nowelizacja)','"własność lokali" (ustawa OR projekt OR nowelizacja)','"planowanie przestrzenne" (ustawa OR projekt OR nowelizacja)','"księgi wieczyste" (ustawa OR projekt OR nowelizacja)'],
- "Prawo deweloperskie": ['deweloper (ustawa OR projekt OR nowelizacja OR rozporządzenie)','"deweloperski fundusz gwarancyjny" (ustawa OR zmiany)','"ochrona praw nabywcy" (ustawa OR nowelizacja)'],
+OUT = Path("data/legislation.json")
+API = "https://api.sejm.gov.pl/eli/acts"
+AREAS = {
+    "Prawo budowlane": ("prawo budowlane", "prawa budowlanego", "warunków technicznych, jakim powinny odpowiadać budynki", "warunków technicznych użytkowania budynków", "zakresu i formy projektu budowlanego", "nadzoru budowlanego", "samorządach zawodowych architektów", "książki obiektu budowlanego"),
+    "Prawo deweloperskie": ("deweloperskim funduszu gwarancyjnym", "ochronie praw nabywcy lokalu", "sprzedaży lokali mieszkalnych i domów jednorodzinnych", "mieszkaniowego rachunku powierniczego"),
+    "Umowy o roboty budowlane": ("kodeks cywilny", "kodeksu cywilnego", "roboty budowlane", "robót budowlanych"),
+    "Wspólnoty mieszkaniowe": ("własności lokali", "własność lokali", "spółdzielniach mieszkaniowych"),
+    "Planowanie przestrzenne": ("planowaniu i zagospodarowaniu przestrzennym", "planowania przestrzennego", "zagospodarowania przestrzennego", "planów ogólnych gmin"),
+    "Ochrona ludności i bezpieczeństwo budynków": ("ochronie ludności i obronie cywilnej", "budowli ochronnych", "budowle ochronne", "ochrony przeciwpożarowej budynków"),
 }
-TOPIC={
- "Prawo budowlane": ("prawo budowlane","prawa budowlanego","budowlanych","warunki techniczne","warunków technicznych","pozwolenie na budowę","nadzór budowlany","nadzoru budowlanego"),
- "Nieruchomości": ("nieruchomościami","nieruchomości","własności lokali","własność lokali","planowanie przestrzenne","planowaniu przestrzennym","zagospodarowaniu przestrzennym","księgi wieczyste","księgach wieczystych"),
- "Prawo deweloperskie": ("deweloper","dewelopersk","deweloperski fundusz gwarancyjny","mieszkaniowy rachunek powierniczy"),
-}
-LEGAL=("ustaw","rozporządzen","rozporzadzen","nowelizac","zmian","projekt","wejście w życie","wchodzi w życie","uchwalono","legislac","przepisy")
-EXCLUDE=("opis przedmiotu zamówienia","zapraszamy na szkolenie","przetarg","ogłoszenie o zamówieniu","oferta pracy","szkolenie","webinar","konferencja","przetargi")
-def relevant(title,area):
- t=title.lower()
- return area in TOPIC and any(k in t for k in TOPIC[area]) and any(k in t for k in LEGAL) and not any(k in t for k in EXCLUDE)
+NOTICE = ("Rejestr opublikowanych aktów oparty na ELI/Dz.U. "
+          "Metadane urzędowe nie zastępują analizy przepisów przejściowych. "
+          "Teksty jednolite są wyodrębnione; projekty RCL i Sejmu wymagają odrębnej weryfikacji.")
 
-# Confirmed acts and future effective dates must remain visible beyond a 30-day news window.
-CONFIRMED=[
- {"id":"confirmed-ckob-2032","title":"Przesunięcie terminu obowiązkowego przejścia na cyfrową książkę obiektu budowlanego (c-KOB)","area":"Prawo budowlane","published":"2025-12-23","stage":"Ustawa ogłoszona; zmiana obowiązuje","effective_date":"2026-01-07","deadline":"2032-01-01","official_document_url":"https://eli.gov.pl/eli/DU/2025/1847/ogl","discovery_url":"https://e-budownictwo.gunb.gov.pl/pytania-i-odpowiedzi/","verification":"Potwierdzone: Dz.U. 2025 poz. 1847 oraz wyjaśnienia GUNB","action":"Weryfikuj, które istniejące książki papierowe można prowadzić do 31.12.2031; odróżnij nowe obiekty i wyjątki ustawowe."},
- {"id":"confirmed-developer-prices-2026","title":"Nowelizacja ustawy deweloperskiej — elektroniczne przekazywanie danych o cenach (art. 19b)","area":"Prawo deweloperskie","published":"2026-08-10","stage":"Ustawa ogłoszona; oczekuje na wejście w życie","effective_date":"2026-11-11","deadline":"2026-11-11","official_document_url":"https://eli.gov.pl/eli/DU/2026/1077/ogl","discovery_url":"https://ppiop.rcl.gov.pl/index.php?id_akt_prawny=306629&r=skorowidz%2Faktprawnydetail","verification":"Potwierdzone: Dz.U. 2026 poz. 1077, data wejścia w życie 11.11.2026","action":"Zweryfikuj obowiązki przekazywania danych cenowych, strukturę danych i procedury publikowania informacji."}
-]
+def get_json(url):
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "Legal-monitor/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return json.load(response)
 
-def get(url):
- req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (public legal research index)"})
- with urllib.request.urlopen(req,timeout=15) as r:return r.read(1200000)
+def category(title):
+    t = title.casefold()
+    # Prefer the specialised category if several statutes are named.
+    order = ("Ochrona ludności i bezpieczeństwo budynków", "Prawo deweloperskie",
+             "Wspólnoty mieszkaniowe", "Planowanie przestrzenne",
+             "Prawo budowlane", "Umowy o roboty budowlane")
+    return next((a for a in order if any(k in t for k in AREAS[a])), None)
+
+def identifier(act):
+    try:
+        year, pos = int(act["year"]), int(act["pos"])
+        if act.get("publisher") != "DU" or year < 1900 or pos < 1:
+            return None
+        return f"DU/{year}/{pos}"
+    except (KeyError, ValueError, TypeError):
+        return None
+
+def record(act, old, today):
+    ident = identifier(act)
+    title = act.get("title", "")
+    area = old.get("area") or category(title)
+    if not ident or not area or not title or not act.get("promulgation"):
+        return None
+    kind = act.get("type", "")
+    if kind == "Obwieszczenie" and "jednolitego tekstu" in title.casefold():
+        kind = "Tekst jednolity"
+    if kind not in ("Ustawa", "Rozporządzenie", "Tekst jednolity"):
+        return None
+    out = dict(old)
+    out.update({
+        "id": ident, "title": old.get("title") or title, "official_title": title,
+        "area": area, "act_number": act.get("displayAddress") or
+        "Dz.U. " + ident.split("/")[1] + " poz. " + ident.split("/")[2],
+        "act_date": act.get("announcementDate"),
+        "published": act["promulgation"], "publication_date": act["promulgation"],
+        "effective_date": None if kind == "Tekst jednolity" else act.get("entryIntoForce"),
+        "kind": kind, "stage": act.get("status") or "Status nieustalony w ELI",
+        "official_document_url": "https://eli.gov.pl/eli/" + ident + "/ogl",
+        "verification": "Potwierdzone metadane ELI; zakres zastosowania wymaga analizy",
+        "last_verified_at": today,
+    })
+    if act.get("comments"):
+        out["official_remarks"] = act["comments"]
+    if act.get("legalStatusDate"):
+        out["legal_status_date"] = act["legalStatusDate"]
+    out.setdefault("priority", "Do oceny")
+    out.setdefault("affected_entities", None)
+    out.setdefault("action", "Przeanalizuj tekst urzędowy, przepisy przejściowe i znaczenie dla klientów.")
+    out.setdefault("practical_impact", None)
+    out.setdefault("additional_effective_dates", [])
+    out.setdefault("legal_basis", None)
+    out.setdefault("transitional_provisions", None)
+    return out
+
 def main():
- today=datetime.now(timezone.utc).date()
- cutoff=(today-timedelta(days=30)).isoformat()
- existing={}
- try:
-  data=json.loads(OUT.read_text(encoding="utf-8"))
-  existing={x["id"]:x for x in data.get("items",[]) if x.get("area") in SEARCHES and cutoff<=x.get("published","")<=today.isoformat() and relevant(x.get("title",""),x["area"])}
- except (OSError,ValueError,KeyError,TypeError):pass
- ok=0
- for area,queries in SEARCHES.items():
-  for q in queries:
-   url="https://news.google.com/rss/search?"+urllib.parse.urlencode({"q":q+" when:30d","hl":"pl","gl":"PL","ceid":"PL:pl"})
-   try:
-    root=ET.fromstring(get(url));ok+=1
-    for item in root.findall("./channel/item")[:25]:
-     title=(item.findtext("title") or "").strip()
-     link=(item.findtext("link") or "").strip()
-     if not title or not link.startswith("https://"):continue
-     try:published=parsedate_to_datetime(item.findtext("pubDate") or "").date().isoformat()
-     except (ValueError,TypeError):continue
-     if not cutoff<=published<=today.isoformat():continue
-     if not relevant(title,area):continue
-     ident=hashlib.sha256((area+"|"+link).encode()).hexdigest()[:24]
-     existing[ident]={"id":ident,"title":title[:300],"area":area,"published":published,
-      "discovery_url":link,"stage":"Nieustalony — wymaga sprawdzenia dokumentu",
-      "effective_date":None,"official_document_url":None,
-      "verification":"Wynik wyszukiwania; niezweryfikowany akt lub projekt",
-      "action":"Ustal numer aktu lub projektu, etap procedury, tekst źródłowy i datę wejścia w życie."}
-   except Exception as e:print("Feed unavailable:",area,str(e)[:140])
- for record in CONFIRMED:
-  # Retain enacted acts with upcoming operational deadlines independently of publication date.
-  if record["deadline"] >= today.isoformat():
-   existing[record["id"]]=record
- if not ok and not existing:raise SystemExit("Brak dostępnych źródeł indeksu legislacyjnego; zachowano wcześniejsze dane")
- OUT.parent.mkdir(parents=True,exist_ok=True)
- OUT.write_text(json.dumps({"updated_at":datetime.now(timezone.utc).isoformat(),
- "notice":"Indeks potencjalnych zmian legislacyjnych, nie rejestr zweryfikowanych aktów. Status i daty wymagają sprawdzenia w RCL, Sejmie lub ELI/Dz.U.",
- "items":sorted(existing.values(),key=lambda x:(x.get("verification","").startswith("Potwierdzone"),x.get("deadline",""),x["published"]),reverse=True)[:150]},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
- print("Legislation discovery:",len(existing),"items from",ok,"feeds")
-if __name__=="__main__":main()
+    now = datetime.now(timezone.utc)
+    today = now.date().isoformat()
+    cutoff = (now.date() - timedelta(days=45)).isoformat()
+    previous = json.loads(OUT.read_text(encoding="utf-8"))
+    # Retain all official records irrespective of publication or effective date.
+    existing = {x["id"]: x for x in previous.get("items", [])
+                if re.fullmatch(r"DU/\d{4}/\d+", x.get("id", ""))}
+    failures, ok = [], 0
+    # Refresh the metadata of previously known acts; preserve editorial notes.
+    for ident, old in list(existing.items()):
+        try:
+            a = get_json(API + "/" + ident)
+            new = record(a, old, today)
+            if new is None:
+                raise ValueError("Unexpected ELI metadata")
+            existing[ident] = new
+            ok += 1
+        except Exception as exc:
+            failures.append(ident)
+            print("ELI refresh failed:", ident, str(exc)[:150])
+    # Search by official publication date, with an overlap for delayed updates.
+    for area, terms in AREAS.items():
+        for term in terms:
+            offset = 0
+            try:
+                while True:
+                    query = urllib.parse.urlencode({"publisher": "DU", "title": term,
+                        "pubDateFrom": cutoff, "pubDateTo": today, "limit": 50, "offset": offset})
+                    result = get_json(API + "/search?" + query)
+                    acts = result["items"]
+                    if not isinstance(acts, list):
+                        raise ValueError("Unexpected search response")
+                    ok += 1
+                    for a in acts:
+                        ident = identifier(a)
+                        if not ident or ident in existing:
+                            continue
+                        # Search results may omit fields; fetch canonical metadata.
+                        try:
+                            detail = get_json(API + "/" + ident)
+                            new = record(detail, {}, today)
+                            if new:
+                                existing[ident] = new
+                        except Exception as exc:
+                            failures.append(ident)
+                            print("ELI detail failed:", ident, str(exc)[:150])
+                    if len(acts) < 50:
+                        break
+                    offset += len(acts)
+            except Exception as exc:
+                failures.append(term)
+                print("ELI search failed:", term, str(exc)[:150])
+    if not ok:
+        raise SystemExit("ELI niedostępne — zachowano poprzedni indeks.")
+    data = {"updated_at": now.isoformat(), "notice": NOTICE,
+            "source": "ELI API (Sejm)", "refresh_status": "częściowy" if failures else "pełny",
+            "failed_queries": failures,
+            "items": sorted(existing.values(), key=lambda x: (x.get("publication_date") or "", x["id"]), reverse=True)}
+    temporary = OUT.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(OUT)
+    print("ELI register:", len(existing), "records;", len(failures), "failed requests")
+
+if __name__ == "__main__":
+    main()
