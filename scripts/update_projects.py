@@ -119,13 +119,52 @@ def gov(source, url):
             "action": "Sprawdź projekt, uzasadnienie, OSR oraz aktualne stanowisko RCL."})
     return result
 
+
+def kprm(records):
+    """Refresh individually tracked official government register pages."""
+    result = []
+    for old in records.values():
+        if not old["id"].startswith("kprm/"):
+            continue
+        html = fetch(old["official_url"])
+        soup = BeautifulSoup(html, "html.parser")
+        decoder = json.JSONDecoder()
+        found = None
+        for chunk in [str(s) for s in soup.find_all(string=True) if '"register"' in str(s)] + [html]:
+            for m in re.finditer(r'\{\s*"register"\s*:', chunk):
+                try:
+                    data, _ = decoder.raw_decode(chunk[m.start():])
+                    columns = data.get("register", {}).get("columns", [])
+                    fields = {col["header"]: col.get("value") or ", ".join(
+                        str(v.get("value", "")) for v in col.get("dictionaryValues", []))
+                        for col in columns if col.get("header")}
+                    if fields.get("Numer projektu") == old.get("rcl_number"):
+                        found = fields
+                        break
+                except (ValueError, AttributeError, TypeError):
+                    continue
+            if found:
+                break
+        if not found:
+            raise ValueError("KPRM project page layout changed: " + old["id"])
+        row = dict(old)
+        row["planned_adoption"] = found.get("Planowany termin przyjęcia projektu przez RM")
+        row["authority"] = found.get("Organ odpowiedzialny za opracowanie projektu") or row.get("authority")
+        status = found.get("Status realizacji")
+        withdrawal = found.get("Informacja o rezygnacji z prac nad projektem")
+        row["stage"] = ("Wykaz RM: " + status + " — dalszy etap do weryfikacji") if status else "Wpis w wykazie prac RM; dalszy etap do weryfikacji"
+        if withdrawal:
+            row["stage"] = "Wykaz RM: informacja o rezygnacji — " + withdrawal
+        result.append(row)
+    return result
+
 def main():
     now = datetime.now(timezone.utc).isoformat()
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     records = {x["id"]: x for x in old.get("items", [])}
     statuses = {}
     # Closed first, then current consultations take precedence for the same project.
-    sources = [("sejm", sejm), ("closed_consultations", lambda: gov("closed_consultations", GOV["closed_consultations"])),
+    sources = [("kprm", lambda: kprm(records)), ("sejm", sejm), ("closed_consultations", lambda: gov("closed_consultations", GOV["closed_consultations"])),
                ("consultations", lambda: gov("consultations", GOV["consultations"]))]
     for name, load in sources:
         try:
